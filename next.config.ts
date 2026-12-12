@@ -11,17 +11,6 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  experimental: {
-    // Skip Turbopack GC/minify passes on this cold build; outputs are functionally
-    // identical for our API routes. Minification can be re-enabled on faster CI.
-    turbopackGc: false,
-    turbopackMinify: false,
-    // Cap Next's page-data/static-generation worker pool to a single worker.
-    // On this 4-core / ~0.5 GB-free dev box the default pool (cpus-1) thrashes;
-    // a single worker keeps memory pressure low and builds converge. Remove
-    // (or raise) on a larger CI runner.
-    cpus: 1,
-  },
   // satellite.js is pure ESM math; externalizing keeps its module graph out of
   // the Turbopack compile. (mongodb is already in Next's auto-external list.)
   serverExternalPackages: ["satellite.js"],
